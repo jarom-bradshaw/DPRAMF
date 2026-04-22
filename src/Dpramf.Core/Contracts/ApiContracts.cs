@@ -98,6 +98,8 @@ public sealed class KeyStateResult
 
 public sealed class ErrorResponse
 {
+    public string? ModelId { get; set; }
+
     public ModelImportStatus Status { get; set; } = ModelImportStatus.Invalid;
 
     public List<ValidationErrorItem> Errors { get; set; } = [];

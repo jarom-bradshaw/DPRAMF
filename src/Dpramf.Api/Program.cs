@@ -39,6 +39,7 @@ app.MapPost("/models/import", (EmraldModelContract model, IEmraldModelValidator 
     {
         return Results.UnprocessableEntity(new ErrorResponse
         {
+            ModelId = modelId,
             Status = ModelImportStatus.Invalid,
             Errors = validation.Errors
         });
@@ -71,10 +72,20 @@ app.MapPost("/models/{modelId}/validate", (string modelId, IModelStore modelStor
 
     var validation = validator.Validate(storedModel.Model);
     storedModel.ValidationResult = validation;
+    if (!validation.IsValid)
+    {
+        return Results.UnprocessableEntity(new ValidateModelResponse
+        {
+            ModelId = modelId,
+            Valid = false,
+            Errors = validation.Errors
+        });
+    }
+
     return Results.Ok(new ValidateModelResponse
     {
         ModelId = modelId,
-        Valid = validation.IsValid,
+        Valid = true,
         Errors = validation.Errors
     });
 });
@@ -208,3 +219,5 @@ app.MapGet("/models/{modelId}/export", (string modelId, string format, IModelSto
 });
 
 app.Run();
+
+public partial class Program;
