@@ -1,0 +1,130 @@
+{
+  "objType": "EMRALD_Model",
+  "version": 1,
+  "name": "demo-nuclear-competing-failrates",
+  "desc": "Demo model with realistic state names and competing fail-rate outcomes.",
+  "emraldVersion": 3.2,
+  "versionHistory": [
+    {
+      "version": 1,
+      "description": "Initial demo fixture"
+    }
+  ],
+  "DiagramList": [
+    {
+      "name": "ReactorTransient",
+      "objType": "Diagram",
+      "desc": "Simplified reactor transient response branch.",
+      "diagramType": "dtSingle",
+      "diagramLabel": "Reactor Transient",
+      "states": [
+        "ReactorAtPower",
+        "CoreDamage",
+        "SafeShutdown"
+      ]
+    }
+  ],
+  "ExtSimList": [],
+  "StateList": [
+    {
+      "name": "ReactorAtPower",
+      "objType": "State",
+      "desc": "Initial operational state.",
+      "stateType": "stStart",
+      "diagramName": "ReactorTransient",
+      "immediateActions": [],
+      "events": [
+        "CoreDamageInitiated",
+        "SuccessfulScram"
+      ],
+      "eventActions": [
+        {
+          "actions": [
+            "TransitionToCoreDamage"
+          ],
+          "moveFromCurrent": true
+        },
+        {
+          "actions": [
+            "TransitionToSafeShutdown"
+          ],
+          "moveFromCurrent": true
+        }
+      ]
+    },
+    {
+      "name": "CoreDamage",
+      "objType": "State",
+      "desc": "Adverse end state for demonstration.",
+      "stateType": "stKeyState",
+      "diagramName": "ReactorTransient",
+      "immediateActions": [],
+      "events": [],
+      "eventActions": []
+    },
+    {
+      "name": "SafeShutdown",
+      "objType": "State",
+      "desc": "Successful mitigation end state.",
+      "stateType": "stKeyState",
+      "diagramName": "ReactorTransient",
+      "immediateActions": [],
+      "events": [],
+      "eventActions": []
+    }
+  ],
+  "ActionList": [
+    {
+      "name": "TransitionToCoreDamage",
+      "objType": "Action",
+      "desc": "Failure progression branch.",
+      "actType": "atTransition",
+      "mainItem": true,
+      "newStates": [
+        {
+          "toState": "CoreDamage",
+          "prob": 1.0,
+          "failDesc": ""
+        }
+      ]
+    },
+    {
+      "name": "TransitionToSafeShutdown",
+      "objType": "Action",
+      "desc": "Successful mitigation branch.",
+      "actType": "atTransition",
+      "mainItem": true,
+      "newStates": [
+        {
+          "toState": "SafeShutdown",
+          "prob": 1.0,
+          "failDesc": ""
+        }
+      ]
+    }
+  ],
+  "EventList": [
+    {
+      "name": "CoreDamageInitiated",
+      "objType": "Event",
+      "desc": "Competing adverse progression event.",
+      "mainItem": true,
+      "evType": "etFailRate",
+      "time": null,
+      "lambda": 0.02,
+      "lambdaTimeRate": "hr"
+    },
+    {
+      "name": "SuccessfulScram",
+      "objType": "Event",
+      "desc": "Competing successful mitigation event.",
+      "mainItem": true,
+      "evType": "etFailRate",
+      "time": null,
+      "lambda": 0.08,
+      "lambdaTimeRate": "hr"
+    }
+  ],
+  "LogicNodeList": [],
+  "VariableList": []
+}
