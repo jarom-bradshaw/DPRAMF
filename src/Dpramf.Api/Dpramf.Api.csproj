@@ -1,6 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
   <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="9.0.6" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\Dpramf.Core\Dpramf.Core.csproj" />
     <ProjectReference Include="..\Dpramf.Infrastructure\Dpramf.Infrastructure.csproj" />
   </ItemGroup>
