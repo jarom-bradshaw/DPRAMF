@@ -10,6 +10,12 @@ public sealed class EmraldModelContract
     [JsonPropertyName("version")]
     public double Version { get; set; }
 
+    [JsonPropertyName("name")]
+    public string? Name { get; set; }
+
+    [JsonPropertyName("desc")]
+    public string? Desc { get; set; }
+
     [JsonPropertyName("emraldVersion")]
     public double EmraldVersion { get; set; }
 
@@ -170,7 +176,7 @@ public sealed class EventContract
     public string? Time { get; set; }
 
     [JsonPropertyName("lambda")]
-    public double? Lambda { get; set; }
+    public object? Lambda { get; set; }
 
     [JsonPropertyName("lambdaTimeRate")]
     public string? LambdaTimeRate { get; set; }

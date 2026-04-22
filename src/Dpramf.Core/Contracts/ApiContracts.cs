@@ -1,15 +1,26 @@
+using System.Text.Json.Serialization;
+
 namespace Dpramf.Core.Contracts;
 
-public sealed class ImportModelRequest
+[JsonConverter(typeof(JsonStringEnumConverter<ModelImportStatus>))]
+public enum ModelImportStatus
 {
-    public EmraldModelContract Model { get; set; } = new();
+    Imported,
+    Invalid
+}
+
+[JsonConverter(typeof(JsonStringEnumConverter<RunExecutionStatus>))]
+public enum RunExecutionStatus
+{
+    Completed,
+    Failed
 }
 
 public sealed class ImportModelResponse
 {
     public string ModelId { get; set; } = string.Empty;
 
-    public string Status { get; set; } = "imported";
+    public ModelImportStatus Status { get; set; } = ModelImportStatus.Imported;
 }
 
 public sealed class ValidateModelResponse
@@ -34,33 +45,39 @@ public sealed class RunRequest
 
 public sealed class RunStartResponse
 {
-    public string RunId { get; set; } = string.Empty;
+    public Guid RunId { get; set; }
 
     public string DisplayId { get; set; } = string.Empty;
 
-    public string Status { get; set; } = "completed";
+    public RunExecutionStatus Status { get; set; } = RunExecutionStatus.Completed;
 
     public string ModelId { get; set; } = string.Empty;
+
+    public int Seed { get; set; }
 }
 
 public sealed class RunStatusResponse
 {
-    public string RunId { get; set; } = string.Empty;
+    public Guid RunId { get; set; }
 
     public string DisplayId { get; set; } = string.Empty;
 
     public string ModelId { get; set; } = string.Empty;
 
-    public string Status { get; set; } = "completed";
+    public RunExecutionStatus Status { get; set; } = RunExecutionStatus.Completed;
 
     public int NumRuns { get; set; }
+
+    public int Seed { get; set; }
 }
 
 public sealed class RunResultsResponse
 {
-    public string RunId { get; set; } = string.Empty;
+    public Guid RunId { get; set; }
 
     public string DisplayId { get; set; } = string.Empty;
+
+    public int Seed { get; set; }
 
     public RunResultsSummary Summary { get; set; } = new();
 }
@@ -81,7 +98,7 @@ public sealed class KeyStateResult
 
 public sealed class ErrorResponse
 {
-    public string Status { get; set; } = "invalid";
+    public ModelImportStatus Status { get; set; } = ModelImportStatus.Invalid;
 
     public List<ValidationErrorItem> Errors { get; set; } = [];
 }
