@@ -1,7 +1,11 @@
-# Build artifacts
-bin/
-obj/
+# Build artifacts (all project folders)
+**/bin/
+**/obj/
 out/
+
+# Optional explicit binaries/symbols
+*.dll
+*.pdb
 
 # User-specific files
 *.user
@@ -21,7 +25,7 @@ TestResults/
 coverage/
 coverlet/
 
-# NuGet
+# NuGet package artifacts
 *.nupkg
 *.snupkg
 
