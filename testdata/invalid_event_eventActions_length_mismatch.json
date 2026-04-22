@@ -1,0 +1,76 @@
+{
+  "objType": "EMRALD_Model",
+  "version": 1,
+  "name": "invalid-length-mismatch",
+  "desc": "",
+  "emraldVersion": 3.2,
+  "versionHistory": [
+    {
+      "version": 1,
+      "description": "initial"
+    }
+  ],
+  "DiagramList": [
+    {
+      "name": "MainDiagram",
+      "objType": "Diagram",
+      "desc": "",
+      "diagramType": "dtSingle",
+      "diagramLabel": "Main",
+      "states": ["StartState", "TerminalState"]
+    }
+  ],
+  "ExtSimList": [],
+  "StateList": [
+    {
+      "name": "StartState",
+      "objType": "State",
+      "desc": "",
+      "stateType": "stStart",
+      "diagramName": "MainDiagram",
+      "immediateActions": [],
+      "events": ["StartTimerEvent"],
+      "eventActions": []
+    },
+    {
+      "name": "TerminalState",
+      "objType": "State",
+      "desc": "",
+      "stateType": "stTerminal",
+      "diagramName": "MainDiagram",
+      "immediateActions": [],
+      "events": [],
+      "eventActions": []
+    }
+  ],
+  "ActionList": [
+    {
+      "name": "ToTerminalAction",
+      "objType": "Action",
+      "desc": "",
+      "actType": "atTransition",
+      "mainItem": true,
+      "newStates": [
+        {
+          "toState": "TerminalState",
+          "prob": 1.0,
+          "failDesc": ""
+        }
+      ]
+    }
+  ],
+  "EventList": [
+    {
+      "name": "StartTimerEvent",
+      "objType": "Event",
+      "desc": "",
+      "mainItem": true,
+      "evType": "etTimer",
+      "time": "0.00:30:00",
+      "lambda": null,
+      "lambdaTimeRate": null
+    }
+  ],
+  "LogicNodeList": [],
+  "VariableList": []
+}

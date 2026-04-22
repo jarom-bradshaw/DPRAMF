@@ -1,11 +1,24 @@
 # Build artifacts (all project folders)
 **/bin/
 **/obj/
+**/[Dd]ebug/
+**/[Rr]elease/
+**/net*/
 out/
 
 # Optional explicit binaries/symbols
 *.dll
 *.pdb
+*.exe
+*.cache
+
+# Build-generated text artifacts
+**/bin/**/*.txt
+**/obj/**/*.txt
+**/[Dd]ebug/**/*.txt
+**/[Rr]elease/**/*.txt
+*.assets.cache
+*.csproj.FileListAbsolute.txt
 
 # User-specific files
 *.user
