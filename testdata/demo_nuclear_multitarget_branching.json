@@ -1,0 +1,179 @@
+{
+  "objType": "EMRALD_Model",
+  "version": 1,
+  "name": "demo-nuclear-multitarget-branching",
+  "desc": "Demo model showing both fail-rate timing randomness and probabilistic transition branching.",
+  "emraldVersion": 3.2,
+  "versionHistory": [
+    {
+      "version": 1,
+      "description": "Initial demo fixture with multi-target transitions"
+    }
+  ],
+  "DiagramList": [
+    {
+      "name": "StationBlackoutResponse",
+      "objType": "Diagram",
+      "desc": "Simplified station blackout response tree for demonstration.",
+      "diagramType": "dtSingle",
+      "diagramLabel": "SBO Response",
+      "states": [
+        "AtPower_PreTrip",
+        "EmergencyResponse",
+        "CoreDamage",
+        "SafeShutdown"
+      ]
+    }
+  ],
+  "ExtSimList": [],
+  "StateList": [
+    {
+      "name": "AtPower_PreTrip",
+      "objType": "State",
+      "desc": "Initial operating condition before transient handling.",
+      "stateType": "stStart",
+      "diagramName": "StationBlackoutResponse",
+      "immediateActions": [],
+      "events": [
+        "InitiatingTransient"
+      ],
+      "eventActions": [
+        {
+          "actions": [
+            "MoveToEmergencyResponse"
+          ],
+          "moveFromCurrent": true
+        }
+      ]
+    },
+    {
+      "name": "EmergencyResponse",
+      "objType": "State",
+      "desc": "Recovery attempts and progression compete in this state.",
+      "stateType": "stStandard",
+      "diagramName": "StationBlackoutResponse",
+      "immediateActions": [],
+      "events": [
+        "OperatorRecoveryAttempt",
+        "CoreHeatupProgression"
+      ],
+      "eventActions": [
+        {
+          "actions": [
+            "RecoveryOutcomeTransition"
+          ],
+          "moveFromCurrent": true
+        },
+        {
+          "actions": [
+            "ProgressionToCoreDamage"
+          ],
+          "moveFromCurrent": true
+        }
+      ]
+    },
+    {
+      "name": "CoreDamage",
+      "objType": "State",
+      "desc": "Adverse key outcome.",
+      "stateType": "stKeyState",
+      "diagramName": "StationBlackoutResponse",
+      "immediateActions": [],
+      "events": [],
+      "eventActions": []
+    },
+    {
+      "name": "SafeShutdown",
+      "objType": "State",
+      "desc": "Successful key outcome.",
+      "stateType": "stKeyState",
+      "diagramName": "StationBlackoutResponse",
+      "immediateActions": [],
+      "events": [],
+      "eventActions": []
+    }
+  ],
+  "ActionList": [
+    {
+      "name": "MoveToEmergencyResponse",
+      "objType": "Action",
+      "desc": "Enter emergency response handling.",
+      "actType": "atTransition",
+      "mainItem": true,
+      "newStates": [
+        {
+          "toState": "EmergencyResponse",
+          "prob": 1.0,
+          "failDesc": ""
+        }
+      ]
+    },
+    {
+      "name": "RecoveryOutcomeTransition",
+      "objType": "Action",
+      "desc": "Operator recovery can succeed or degrade despite intervention.",
+      "actType": "atTransition",
+      "mainItem": true,
+      "newStates": [
+        {
+          "toState": "SafeShutdown",
+          "prob": 0.7,
+          "failDesc": ""
+        },
+        {
+          "toState": "CoreDamage",
+          "prob": 0.3,
+          "failDesc": ""
+        }
+      ]
+    },
+    {
+      "name": "ProgressionToCoreDamage",
+      "objType": "Action",
+      "desc": "Direct adverse progression branch.",
+      "actType": "atTransition",
+      "mainItem": true,
+      "newStates": [
+        {
+          "toState": "CoreDamage",
+          "prob": 1.0,
+          "failDesc": ""
+        }
+      ]
+    }
+  ],
+  "EventList": [
+    {
+      "name": "InitiatingTransient",
+      "objType": "Event",
+      "desc": "Start emergency response quickly after transient.",
+      "mainItem": true,
+      "evType": "etTimer",
+      "time": "0.00:05:00",
+      "lambda": null,
+      "lambdaTimeRate": null
+    },
+    {
+      "name": "OperatorRecoveryAttempt",
+      "objType": "Event",
+      "desc": "Competing response event.",
+      "mainItem": true,
+      "evType": "etFailRate",
+      "time": null,
+      "lambda": 0.09,
+      "lambdaTimeRate": "hr"
+    },
+    {
+      "name": "CoreHeatupProgression",
+      "objType": "Event",
+      "desc": "Competing adverse progression event.",
+      "mainItem": true,
+      "evType": "etFailRate",
+      "time": null,
+      "lambda": 0.03,
+      "lambdaTimeRate": "hr"
+    }
+  ],
+  "LogicNodeList": [],
+  "VariableList": []
+}
