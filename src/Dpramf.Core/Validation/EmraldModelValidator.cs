@@ -1,4 +1,5 @@
 using Dpramf.Core.Contracts;
+using Dpramf.Core.Simulation;
 
 namespace Dpramf.Core.Validation;
 
@@ -9,10 +10,6 @@ public interface IEmraldModelValidator
 
 public sealed class EmraldModelValidator : IEmraldModelValidator
 {
-    private static readonly HashSet<string> SupportedStateTypes = ["stStart", "stStandard", "stKeyState", "stTerminal"];
-    private static readonly HashSet<string> SupportedEventTypes = ["etTimer", "etFailRate"];
-    private static readonly HashSet<string> SupportedActionTypes = ["atTransition"];
-
     public EmraldModelValidationResult Validate(EmraldModelContract? model)
     {
         var result = new EmraldModelValidationResult();
@@ -96,7 +93,7 @@ public sealed class EmraldModelValidator : IEmraldModelValidator
         for (var i = 0; i < stateList.Count; i++)
         {
             var stateType = stateList[i].StateType;
-            if (!SupportedStateTypes.Contains(stateType))
+            if (!SimulationSupportMatrix.SupportedStateTypes.Contains(stateType))
             {
                 result.HasUnsupportedTypes = true;
                 AddError(
@@ -110,7 +107,7 @@ public sealed class EmraldModelValidator : IEmraldModelValidator
         for (var i = 0; i < eventList.Count; i++)
         {
             var eventType = eventList[i].EvType;
-            if (!SupportedEventTypes.Contains(eventType))
+            if (!SimulationSupportMatrix.SupportedEventTypes.Contains(eventType))
             {
                 result.HasUnsupportedTypes = true;
                 AddError(
@@ -124,7 +121,7 @@ public sealed class EmraldModelValidator : IEmraldModelValidator
         for (var i = 0; i < actionList.Count; i++)
         {
             var actionType = actionList[i].ActType;
-            if (!SupportedActionTypes.Contains(actionType))
+            if (!SimulationSupportMatrix.SupportedActionTypes.Contains(actionType))
             {
                 result.HasUnsupportedTypes = true;
                 AddError(
