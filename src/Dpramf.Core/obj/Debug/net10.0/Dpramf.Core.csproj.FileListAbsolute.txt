@@ -1,0 +1,11 @@
+C:\School\Interview\IdahoNationalLabInterview\DPRAMF\src\Dpramf.Core\bin\Debug\net10.0\Dpramf.Core.deps.json
+C:\School\Interview\IdahoNationalLabInterview\DPRAMF\src\Dpramf.Core\bin\Debug\net10.0\Dpramf.Core.dll
+C:\School\Interview\IdahoNationalLabInterview\DPRAMF\src\Dpramf.Core\bin\Debug\net10.0\Dpramf.Core.pdb
+C:\School\Interview\IdahoNationalLabInterview\DPRAMF\src\Dpramf.Core\obj\Debug\net10.0\Dpramf.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\School\Interview\IdahoNationalLabInterview\DPRAMF\src\Dpramf.Core\obj\Debug\net10.0\Dpramf.Core.AssemblyInfoInputs.cache
+C:\School\Interview\IdahoNationalLabInterview\DPRAMF\src\Dpramf.Core\obj\Debug\net10.0\Dpramf.Core.AssemblyInfo.cs
+C:\School\Interview\IdahoNationalLabInterview\DPRAMF\src\Dpramf.Core\obj\Debug\net10.0\Dpramf.Core.csproj.CoreCompileInputs.cache
+C:\School\Interview\IdahoNationalLabInterview\DPRAMF\src\Dpramf.Core\obj\Debug\net10.0\Dpramf.Core.dll
+C:\School\Interview\IdahoNationalLabInterview\DPRAMF\src\Dpramf.Core\obj\Debug\net10.0\refint\Dpramf.Core.dll
+C:\School\Interview\IdahoNationalLabInterview\DPRAMF\src\Dpramf.Core\obj\Debug\net10.0\Dpramf.Core.pdb
+C:\School\Interview\IdahoNationalLabInterview\DPRAMF\src\Dpramf.Core\obj\Debug\net10.0\ref\Dpramf.Core.dll
