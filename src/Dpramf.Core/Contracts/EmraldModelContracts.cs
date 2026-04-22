@@ -5,7 +5,7 @@ namespace Dpramf.Core.Contracts;
 public sealed class EmraldModelContract
 {
     [JsonPropertyName("objType")]
-    public string ObjType { get; set; } = "EMRALD_Model";
+    public string? ObjType { get; set; }
 
     [JsonPropertyName("version")]
     public double Version { get; set; }
@@ -20,28 +20,28 @@ public sealed class EmraldModelContract
     public double EmraldVersion { get; set; }
 
     [JsonPropertyName("versionHistory")]
-    public List<VersionHistoryItemContract> VersionHistory { get; set; } = [];
+    public List<VersionHistoryItemContract>? VersionHistory { get; set; }
 
     [JsonPropertyName("DiagramList")]
-    public List<DiagramContract> DiagramList { get; set; } = [];
+    public List<DiagramContract>? DiagramList { get; set; }
 
     [JsonPropertyName("ExtSimList")]
-    public List<ExtSimContract> ExtSimList { get; set; } = [];
+    public List<ExtSimContract>? ExtSimList { get; set; }
 
     [JsonPropertyName("StateList")]
-    public List<StateContract> StateList { get; set; } = [];
+    public List<StateContract>? StateList { get; set; }
 
     [JsonPropertyName("ActionList")]
-    public List<ActionContract> ActionList { get; set; } = [];
+    public List<ActionContract>? ActionList { get; set; }
 
     [JsonPropertyName("EventList")]
-    public List<EventContract> EventList { get; set; } = [];
+    public List<EventContract>? EventList { get; set; }
 
     [JsonPropertyName("LogicNodeList")]
-    public List<LogicNodeContract> LogicNodeList { get; set; } = [];
+    public List<LogicNodeContract>? LogicNodeList { get; set; }
 
     [JsonPropertyName("VariableList")]
-    public List<VariableContract> VariableList { get; set; } = [];
+    public List<VariableContract>? VariableList { get; set; }
 }
 
 public sealed class VersionHistoryItemContract

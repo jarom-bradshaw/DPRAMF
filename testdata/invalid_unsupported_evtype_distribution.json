@@ -1,0 +1,81 @@
+{
+  "objType": "EMRALD_Model",
+  "version": 1,
+  "name": "invalid-unsupported-event",
+  "desc": "",
+  "emraldVersion": 3.2,
+  "versionHistory": [
+    {
+      "version": 1,
+      "description": "initial"
+    }
+  ],
+  "DiagramList": [
+    {
+      "name": "MainDiagram",
+      "objType": "Diagram",
+      "desc": "",
+      "diagramType": "dtSingle",
+      "diagramLabel": "Main",
+      "states": ["StartState", "TerminalState"]
+    }
+  ],
+  "ExtSimList": [],
+  "StateList": [
+    {
+      "name": "StartState",
+      "objType": "State",
+      "desc": "",
+      "stateType": "stStart",
+      "diagramName": "MainDiagram",
+      "immediateActions": [],
+      "events": ["UnsupportedDistributionEvent"],
+      "eventActions": [
+        {
+          "actions": ["ToTerminalAction"],
+          "moveFromCurrent": true
+        }
+      ]
+    },
+    {
+      "name": "TerminalState",
+      "objType": "State",
+      "desc": "",
+      "stateType": "stTerminal",
+      "diagramName": "MainDiagram",
+      "immediateActions": [],
+      "events": [],
+      "eventActions": []
+    }
+  ],
+  "ActionList": [
+    {
+      "name": "ToTerminalAction",
+      "objType": "Action",
+      "desc": "",
+      "actType": "atTransition",
+      "mainItem": true,
+      "newStates": [
+        {
+          "toState": "TerminalState",
+          "prob": 1.0,
+          "failDesc": ""
+        }
+      ]
+    }
+  ],
+  "EventList": [
+    {
+      "name": "UnsupportedDistributionEvent",
+      "objType": "Event",
+      "desc": "",
+      "mainItem": true,
+      "evType": "etDistribution",
+      "time": null,
+      "lambda": null,
+      "lambdaTimeRate": null
+    }
+  ],
+  "LogicNodeList": [],
+  "VariableList": []
+}
